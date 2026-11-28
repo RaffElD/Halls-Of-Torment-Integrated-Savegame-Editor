@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://dy2raq85krgre"]
+
+[ext_resource type="Theme" uid="uid://jvistvo5t1ln" path="res://UI/UI_Theme.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://b4go5k06ul672" path="res://Sprites/UI_gfx/wallpaper.png" id="2"]
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/blessing_list_entry.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://b0y8usrr357wh" path="res://Sprites/UI_gfx/blessing_rank_off.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://ck0kwgylhih4y" path="res://Sprites/Icons/Blessings/bless_EMPTY.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://b4bh3lxodgtyw" path="res://Sprites/UI_gfx/Frame_shadow.png" id="7"]
+
+[node name="BlessingEntry" type="TextureRect" unique_id=1051030913]
+custom_minimum_size = Vector2(0, 76)
+theme = ExtResource("1")
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=67498456]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_right = -8.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="IconMargins" type="MarginContainer" parent="HBoxContainer" unique_id=1347476700]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/IconMargins" unique_id=1654379211]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Spacer" type="Control" parent="HBoxContainer" unique_id=116208001]
+custom_minimum_size = Vector2(4, 0)
+layout_mode = 2
+
+[node name="NameDescription" type="VBoxContainer" parent="HBoxContainer" unique_id=725620692]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="HBoxContainer/NameDescription" unique_id=1223033372]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Blessing"
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/NameDescription" unique_id=1403516676]
+unique_name_in_owner = true
+auto_translate_mode = 2
+self_modulate = Color(0.8, 0.8, 0.8, 1)
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+bbcode_enabled = true
+scroll_active = false
+shortcut_keys_enabled = false
+
+[node name="RankCounter" type="HBoxContainer" parent="HBoxContainer/NameDescription" unique_id=483589465]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Rank_1" type="NinePatchRect" parent="HBoxContainer/NameDescription/RankCounter" unique_id=1618827868]
+custom_minimum_size = Vector2(14, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4")
+patch_margin_left = 4
+patch_margin_right = 5
+axis_stretch_horizontal = 1
+
+[node name="Rank_2" type="NinePatchRect" parent="HBoxContainer/NameDescription/RankCounter" unique_id=1380601381]
+custom_minimum_size = Vector2(14, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4")
+patch_margin_left = 3
+patch_margin_right = 5
+axis_stretch_horizontal = 1
+
+[node name="Rank_3" type="NinePatchRect" parent="HBoxContainer/NameDescription/RankCounter" unique_id=2003244244]
+custom_minimum_size = Vector2(14, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4")
+patch_margin_left = 3
+patch_margin_right = 5
+axis_stretch_horizontal = 1
+
+[node name="Rank_4" type="NinePatchRect" parent="HBoxContainer/NameDescription/RankCounter" unique_id=214378554]
+custom_minimum_size = Vector2(14, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4")
+patch_margin_left = 3
+patch_margin_right = 5
+axis_stretch_horizontal = 1
+
+[node name="Rank_5" type="NinePatchRect" parent="HBoxContainer/NameDescription/RankCounter" unique_id=367386106]
+custom_minimum_size = Vector2(14, 10)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4")
+patch_margin_left = 3
+patch_margin_right = 5
+axis_stretch_horizontal = 1
+
+[node name="TotalBonusLabel" type="Label" parent="HBoxContainer/NameDescription/RankCounter" unique_id=1056706353]
+unique_name_in_owner = true
+auto_translate_mode = 2
+self_modulate = Color(0.533333, 1, 0.733333, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="UnlockRow" type="HBoxContainer" parent="HBoxContainer/NameDescription" unique_id=509482200]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="UnlockInfo" type="Label" parent="HBoxContainer/NameDescription/UnlockRow" unique_id=1464861090]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="TrackQuestButton" type="Button" parent="HBoxContainer/NameDescription/UnlockRow" unique_id=948685257]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(42, 18)
+layout_mode = 2
+tooltip_text = "Track the quest that unlocks this Blessing"
+theme_override_font_sizes/font_size = 10
+text = "Track"
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=1537499910]
+light_mask = 0
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 4.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 10
+patch_margin_bottom = 10

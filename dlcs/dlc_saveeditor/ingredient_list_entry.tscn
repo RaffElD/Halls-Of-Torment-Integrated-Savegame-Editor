@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://b6kub7kpl2wcy"]
+
+[ext_resource type="Theme" uid="uid://jvistvo5t1ln" path="res://UI/UI_Theme.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://b4go5k06ul672" path="res://Sprites/UI_gfx/wallpaper.png" id="2"]
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/ingredient_list_entry.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://b4bh3lxodgtyw" path="res://Sprites/UI_gfx/Frame_shadow.png" id="4"]
+
+[node name="IngredientListEntry" type="TextureButton" unique_id=484388112]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1")
+toggle_mode = true
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("2")
+texture_hover = ExtResource("2")
+texture_disabled = ExtResource("2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3")
+
+[node name="ContentCenter" type="CenterContainer" parent="." unique_id=1473201048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ContentColumn" type="VBoxContainer" parent="ContentCenter" unique_id=1054774453]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="ContentCenter/ContentColumn" unique_id=21922660]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="ContentCenter/ContentColumn/IconCenter" unique_id=304764797]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="ContentCenter/ContentColumn" unique_id=2031764952]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Ingredient"
+horizontal_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=1937543414]
+light_mask = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 4.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4")
+draw_center = false
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1

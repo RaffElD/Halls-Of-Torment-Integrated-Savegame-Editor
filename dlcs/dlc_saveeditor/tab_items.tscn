@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://bln78imjcioop"]
+
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/tab_items.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bw5143tci5ggf" path="res://UI/Fonts/EBGaramond-Regular.ttf" id="2"]
+[ext_resource type="Texture2D" uid="uid://b4go5k06ul672" path="res://Sprites/UI_gfx/wallpaper.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b4bh3lxodgtyw" path="res://Sprites/UI_gfx/Frame_shadow.png" id="4"]
+
+[node name="Items" type="Control" unique_id=578460019]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=548381004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ItemTypeTabs" type="HBoxContainer" parent="VBox" unique_id=912436599]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Lists" type="HBoxContainer" parent="VBox" unique_id=1547638188]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="StashSection" type="VBoxContainer" parent="VBox/Lists" unique_id=1416397307]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBox/Lists/StashSection" unique_id=302175296]
+layout_mode = 2
+text = "In Stash"
+horizontal_alignment = 2
+
+[node name="StashScroll" type="ScrollContainer" parent="VBox/Lists/StashSection" unique_id=1210030549]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="StashGrid" type="GridContainer" parent="VBox/Lists/StashSection/StashScroll" unique_id=281435231]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+columns = 5
+
+[node name="MoveToStashButton" type="Button" parent="VBox/Lists" unique_id=767142305]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Move the selected items into the stash."
+text = "←"
+
+[node name="MoveFromStashButton" type="Button" parent="VBox/Lists" unique_id=1407906348]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Move the selected items out of the stash."
+text = "→"
+
+[node name="AvailableSection" type="VBoxContainer" parent="VBox/Lists" unique_id=1363539225]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBox/Lists/AvailableSection" unique_id=570678408]
+layout_mode = 2
+text = "Not in Stash"
+
+[node name="AvailableScroll" type="ScrollContainer" parent="VBox/Lists/AvailableSection" unique_id=2038070196]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="AvailableGrid" type="GridContainer" parent="VBox/Lists/AvailableSection/AvailableScroll" unique_id=1627311646]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+columns = 5
+
+[node name="DescriptionPivot" type="Control" parent="." unique_id=848705990]
+anchors_preset = 0
+
+[node name="Description" type="Control" parent="DescriptionPivot" unique_id=92411158]
+visible = false
+self_modulate = Color(0.701961, 0.701961, 0.701961, 1)
+top_level = true
+custom_minimum_size = Vector2(280, 166)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 120.0
+mouse_filter = 2
+
+[node name="ContentDescription" type="RichTextLabel" parent="DescriptionPivot/Description" unique_id=1895576718]
+auto_translate_mode = 2
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 29.0
+offset_right = -6.0
+offset_bottom = -89.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="Background" type="TextureRect" parent="DescriptionPivot/Description/ContentDescription" unique_id=2117332940]
+self_modulate = Color(0.701961, 0.701961, 0.701961, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -29.0
+offset_right = 6.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="DescriptionPivot/Description/ContentDescription" unique_id=1368974864]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -33.0
+offset_right = 11.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ContentTitle" type="Label" parent="DescriptionPivot/Description/ContentDescription" unique_id=344517799]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = -29.0
+offset_bottom = -1.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" uid="uid://jvistvo5t1ln" path="res://UI/UI_Theme.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://b4go5k06ul672" path="res://Sprites/UI_gfx/wallpaper.png" id="2"]
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/potion_count_entry.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://b4bh3lxodgtyw" path="res://Sprites/UI_gfx/Frame_shadow.png" id="4"]
+
+[node name="PotionCountEntry" type="TextureRect"]
+custom_minimum_size = Vector2(0, 76)
+theme = ExtResource("1")
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("3")
+
+[node name="ContentCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ContentCenter"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="IconMargins" type="MarginContainer" parent="ContentCenter/HBoxContainer"]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Icon" type="TextureRect" parent="ContentCenter/HBoxContainer/IconMargins"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Details" type="VBoxContainer" parent="ContentCenter/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="ContentCenter/HBoxContainer/Details"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_maximum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+text = "Potion"
+
+[node name="Count" type="SpinBox" parent="ContentCenter/HBoxContainer/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1000000000.0
+step = 1.0
+rounded = true
+
+[node name="Frame" type="NinePatchRect" parent="."]
+light_mask = 0
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 4.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 10
+patch_margin_bottom = 10

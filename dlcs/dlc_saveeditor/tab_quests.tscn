@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://xv7gr2tg1di2"]
+
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/tab_quests.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bw5143tci5ggf" path="res://UI/Fonts/EBGaramond-Regular.ttf" id="2"]
+[ext_resource type="Texture2D" uid="uid://b4go5k06ul672" path="res://Sprites/UI_gfx/wallpaper.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b4bh3lxodgtyw" path="res://Sprites/UI_gfx/Frame_shadow.png" id="4"]
+
+[node name="Quests" type="Control" unique_id=1711766165]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=69673044]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardControls" type="HBoxContainer" parent="VBox" unique_id=179385766]
+layout_mode = 2
+
+[node name="BoardLabel" type="Label" parent="VBox/BoardControls" unique_id=309414861]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Quest Board:"
+vertical_alignment = 1
+
+[node name="BoardSelector" type="OptionButton" parent="VBox/BoardControls" unique_id=1184401871]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+fit_to_longest_item = false
+
+[node name="TrackedQuestLabel" type="Label" parent="VBox/BoardControls" unique_id=1905525059]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Tracked quest:"
+vertical_alignment = 1
+
+[node name="TrackedQuestName" type="Label" parent="VBox/BoardControls" unique_id=1180044519]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "None"
+vertical_alignment = 1
+clip_text = true
+
+[node name="RewardSearch" type="LineEdit" parent="VBox/BoardControls"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+tooltip_text = "Search quest rewards. Press Ctrl+F to focus this field."
+
+[node name="BoardScroll" type="ScrollContainer" parent="VBox" unique_id=521567807]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardCenter" type="CenterContainer" parent="VBox/BoardScroll" unique_id=215541315]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="QuestGrid" type="GridContainer" parent="VBox/BoardScroll/BoardCenter" unique_id=1141139927]
+layout_mode = 2
+
+[node name="QuestTooltipPivot" type="Control" parent="." unique_id=611070318]
+anchors_preset = 0
+
+[node name="QuestTooltip" type="Control" parent="QuestTooltipPivot" unique_id=923708714]
+visible = false
+self_modulate = Color(0.701961, 0.701961, 0.701961, 1)
+top_level = true
+custom_minimum_size = Vector2(280, 166)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 166.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="QuestTooltipPivot/QuestTooltip" unique_id=2119226140]
+self_modulate = Color(0.701961, 0.701961, 0.701961, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="QuestTooltipPivot/QuestTooltip" unique_id=923427281]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ContentLayout" type="VBoxContainer" parent="QuestTooltipPivot/QuestTooltip" unique_id=1922205260]
+auto_translate_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ContentTitle" type="Label" parent="QuestTooltipPivot/QuestTooltip/ContentLayout" unique_id=1098056802]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ContentSections" type="VBoxContainer" parent="QuestTooltipPivot/QuestTooltip/ContentLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ContentBottomPadding" type="Control" parent="QuestTooltipPivot/QuestTooltip/ContentLayout"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2

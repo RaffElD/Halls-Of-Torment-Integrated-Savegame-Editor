@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://cc27fe35hodgg"]
+
+[ext_resource type="Script" path="res://dlcs/dlc_saveeditor/tab_artifacts.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8b2posvvmexl" path="res://Sprites/UI_gfx/Frame_thick.png" id="2_cq27b"]
+[ext_resource type="Texture2D" uid="uid://dyhlgnmqmv0gb" path="res://Sprites/gradient.png" id="3_70flg"]
+[ext_resource type="FontFile" uid="uid://bw5143tci5ggf" path="res://UI/Fonts/EBGaramond-Regular.ttf" id="4_t85lw"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_w66cy"]
+blend_mode = 1
+light_mode = 1
+
+[node name="Artifacts" type="Control" unique_id=1015603201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1824843703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InstructionLabel" type="Label" parent="VBox" unique_id=494224319]
+layout_mode = 2
+text = "Click an artifact icon to toggle its unlock state."
+
+[node name="ArtifactArea" type="HSplitContainer" parent="VBox" unique_id=465941867]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+dragging_enabled = false
+dragger_visibility = 1
+
+[node name="Artifact_Selection_Area" type="Control" parent="VBox/ArtifactArea" unique_id=1621414238]
+clip_children = 2
+custom_minimum_size = Vector2(280, 0)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Artifact_Selection" type="ScrollContainer" parent="VBox/ArtifactArea/Artifact_Selection_Area" unique_id=5465021]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = -5.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ArtifactContainer" type="GridContainer" parent="VBox/ArtifactArea/Artifact_Selection_Area/Artifact_Selection" unique_id=1873706951]
+custom_minimum_size = Vector2(252, 100)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 6
+
+[node name="Selector" type="NinePatchRect" parent="VBox/ArtifactArea/Artifact_Selection_Area" unique_id=283222073]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 55.0
+offset_bottom = 54.0
+texture = ExtResource("2_cq27b")
+region_rect = Rect2(0, 0, 58, 58)
+patch_margin_left = 12
+patch_margin_top = 13
+patch_margin_right = 13
+patch_margin_bottom = 12
+
+[node name="Glow" type="TextureRect" parent="VBox/ArtifactArea/Artifact_Selection_Area/Selector" unique_id=723904210]
+self_modulate = Color(1, 0.54902, 0, 0.313726)
+show_behind_parent = true
+light_mask = 0
+material = SubResource("CanvasItemMaterial_w66cy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_70flg")
+expand_mode = 2
+flip_v = true
+
+[node name="ArtifactDetailsArea" type="Control" parent="VBox/ArtifactArea" unique_id=1394400671]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Artifact_Icon" type="TextureRect" parent="VBox/ArtifactArea/ArtifactDetailsArea" unique_id=645659620]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 39.0
+offset_bottom = 38.0
+
+[node name="Artifact_Name" type="Label" parent="VBox/ArtifactArea/ArtifactDetailsArea" unique_id=83315689]
+modulate = Color(0.8, 0.611765, 0.4, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 48.0
+offset_right = -4.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_t85lw")
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+
+[node name="Artifact_State" type="Label" parent="VBox/ArtifactArea/ArtifactDetailsArea" unique_id=364902021]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 25.0
+offset_right = -4.0
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_t85lw")
+theme_override_font_sizes/font_size = 14
+
+[node name="Artifact_Description" type="RichTextLabel" parent="VBox/ArtifactArea/ArtifactDetailsArea" unique_id=1972927433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "Hover over an artifact to see its details."
+scroll_active = false
+
+[node name="ExtraValues" type="VBoxContainer" parent="VBox" unique_id=1506431182]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusLabel" type="Label" parent="VBox" unique_id=2030104239]
+layout_mode = 2
