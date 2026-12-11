@@ -55,14 +55,19 @@ Right-click to set the quest as tracked. Tracked quests are highlighted in red.
 
 ![Tracked quests and reward search](Screenshots/3_Quests_tracked_and_reward_search.png)
 
-The quests can be searched for rewards. Ctrl-F selects the search box. Results are highlighted in cyan, 
-quest board selection shows a marker if the board has quests that fit the search criteria.
+Search matches rewards (unlocks, gold, and artifacts) and required characters, but only for quests
+whose saved completed state is false. Matching quests are highlighted in cyan, and a board is marked
+when it contains a matching locked quest. Ctrl-F selects the search box. Separate terms with `+` to
+match any term; terms are trimmed and matched case-insensitively. An empty search has no matches.
 
 ### Items
 
 ![Items view](Screenshots/4_Items.png)
 
 Shows items currently in stash and not in stash. Items can be moved between them with the arrow buttons.
+Search filters both lists by item description only, while retaining the selected item category. Separate
+terms with `+` to match any term; terms are trimmed and matched case-insensitively. Ctrl-F selects the
+search box. A blank search shows all items in the selected category.
 
 ### Artifacts
 

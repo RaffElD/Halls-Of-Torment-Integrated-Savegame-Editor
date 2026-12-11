@@ -241,12 +241,13 @@ func _populate_board_selector() -> void:
 
 func _update_reward_search_matches() -> void:
 	var matching_board_indices: Dictionary = {}
+	var search_terms: PackedStringArray = _parse_reward_search_terms(_reward_search_query)
 	for card in _quest_cards:
-		card["search_match"] = _quest_matches_reward_search(card.get("resource"))
-	for quest_resource in _quest_resources:
-		if not _quest_matches_reward_search(quest_resource):
+		var card_matches: bool = _quest_matches_reward_search(card, search_terms)
+		card["search_match"] = card_matches
+		if not card_matches:
 			continue
-		var quest_board_index: int = int(_resource_value(quest_resource, "QuestBoard", -1))
+		var quest_board_index: int = int(card.get("board_index", -1))
 		if quest_board_index >= 0 and quest_board_index < _board_metadata.size():
 			matching_board_indices[quest_board_index] = true
 	for item_index in board_selector.item_count:
@@ -270,9 +271,19 @@ func _create_board_search_icon() -> Texture2D:
 	image.fill(Color.WHITE)
 	return ImageTexture.create_from_image(image)
 
-func _quest_matches_reward_search(quest_resource: Variant) -> bool:
-	var query: String = _reward_search_query.strip_edges().to_lower()
-	if query.is_empty() or quest_resource == null:
+func _parse_reward_search_terms(query: String) -> PackedStringArray:
+	var search_terms := PackedStringArray()
+	for term in query.split("+"):
+		var trimmed_term: String = term.strip_edges().to_lower()
+		if not trimmed_term.is_empty():
+			search_terms.append(trimmed_term)
+	return search_terms
+
+func _quest_matches_reward_search(card: Dictionary, search_terms: PackedStringArray) -> bool:
+	if search_terms.is_empty() or _is_card_completed(card):
+		return false
+	var quest_resource: Variant = card.get("resource")
+	if quest_resource == null:
 		return false
 	if quest_resource is Object and not is_instance_valid(quest_resource):
 		return false
@@ -286,7 +297,14 @@ func _quest_matches_reward_search(quest_resource: Variant) -> bool:
 	var artifact_reward: String = str(_resource_value(quest_resource, "ArtifactReward", ""))
 	if not artifact_reward.is_empty():
 		reward_text.append("Artifact: %s" % artifact_reward)
-	return not reward_text.is_empty() and "\n".join(reward_text).to_lower().contains(query)
+	var required_character_name: String = _required_character_display_name(quest_resource)
+	if not required_character_name.is_empty():
+		reward_text.append(required_character_name)
+	var searchable_text: String = "\n".join(reward_text).to_lower()
+	for term in search_terms:
+		if searchable_text.contains(term):
+			return true
+	return false
 
 func _clean_board_title(title: String) -> String:
 	var tag_pattern := RegEx.new()
@@ -565,15 +583,8 @@ func _is_generic_any_hall_requirement(requirement: String) -> bool:
 
 func _quest_requirement_lines(quest_resource: Variant) -> PackedStringArray:
 	var requirements := PackedStringArray()
-	var character_enum: Dictionary = QuestPoolResource.CharacterEnum
-	var required_character: int = int(_resource_value(quest_resource, "RequiredCharacter", character_enum.get("ANY", 0)))
-	if required_character != int(character_enum.get("ANY", 0)):
-		var character_name: String = ""
-		var quest_pool: Variant = _get_game_quest_pool()
-		if quest_pool != null and quest_pool.has_method("get_character_name_from_enum"):
-			character_name = str(quest_pool.call("get_character_name_from_enum", required_character))
-		if character_name.is_empty():
-			character_name = _enum_display_name(character_enum, required_character)
+	var character_name: String = _required_character_display_name(quest_resource)
+	if not character_name.is_empty():
 		requirements.append("Character: %s" % character_name)
 
 	var world_enum: Dictionary = QuestPoolResource.WorldEnum
@@ -592,6 +603,19 @@ func _quest_requirement_lines(quest_resource: Variant) -> PackedStringArray:
 	if bool(_resource_value(quest_resource, "MustHaveKillModeActive", false)):
 		requirements.append("Kill Mode enabled")
 	return requirements
+
+func _required_character_display_name(quest_resource: Variant) -> String:
+	var character_enum: Dictionary = QuestPoolResource.CharacterEnum
+	var required_character: int = int(_resource_value(quest_resource, "RequiredCharacter", character_enum.get("ANY", 0)))
+	if required_character == int(character_enum.get("ANY", 0)):
+		return ""
+	var character_name: String = ""
+	var quest_pool: Variant = _get_game_quest_pool()
+	if quest_pool != null and quest_pool.has_method("get_character_name_from_enum"):
+		character_name = str(quest_pool.call("get_character_name_from_enum", required_character))
+	if character_name.is_empty():
+		character_name = _enum_display_name(character_enum, required_character)
+	return character_name
 
 func _world_display_name(world_enum_value: int, world_enum: Dictionary) -> String:
 	var global_node: Node = get_node_or_null("/root/Global")
@@ -703,6 +727,7 @@ func _on_quest_toggled(completed: bool, card: Dictionary) -> void:
 		button.modulate = _completion_modulate(completed)
 	if completed and _is_card_tracked(card):
 		_clear_tracked_quest()
+	_update_reward_search_matches()
 
 func apply_to_profile(data: Dictionary) -> void:
 	if data == null:

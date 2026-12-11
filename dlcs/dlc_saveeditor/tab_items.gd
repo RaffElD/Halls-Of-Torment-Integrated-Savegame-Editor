@@ -16,9 +16,10 @@ const ITEM_CATEGORY_ICON_PATHS: Dictionary = {
 
 @onready var stash_grid: GridContainer = $VBox/Lists/StashSection/StashScroll/StashGrid
 @onready var available_grid: GridContainer = $VBox/Lists/AvailableSection/AvailableScroll/AvailableGrid
+@onready var item_search: LineEdit = $VBox/Header/ItemSearch
 @onready var move_to_stash_button: Button = $VBox/Lists/MoveToStashButton
 @onready var move_from_stash_button: Button = $VBox/Lists/MoveFromStashButton
-@onready var item_type_tabs: HBoxContainer = $VBox/ItemTypeTabs
+@onready var item_type_tabs: HBoxContainer = $VBox/Header/ItemTypeTabs
 @onready var description_popup: Control = $DescriptionPivot/Description
 @onready var description_content: RichTextLabel = $DescriptionPivot/Description/ContentDescription
 @onready var description_title: Label = $DescriptionPivot/Description/ContentDescription/ContentTitle
@@ -38,6 +39,7 @@ var _resource_item_resources: Dictionary = {}
 var _resource_item_ids: Array[String] = []
 var _item_slot_type_values: Array[int] = []
 var _active_slot_type: int = -1
+var _item_search_query: String = ""
 var _stash_items: Array = []
 var _selected_stash_entries: Array[Control] = []
 var _selected_available_entries: Array[Control] = []
@@ -55,6 +57,19 @@ func _ready() -> void:
 	description_popup.visible = false
 	move_to_stash_button.pressed.connect(_move_selected_to_stash)
 	move_from_stash_button.pressed.connect(_move_selected_to_available)
+	item_search.text_changed.connect(_on_item_search_text_changed)
+	set_process_input(true)
+	_refresh_grids()
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.keycode == KEY_F:
+		item_search.grab_focus()
+		get_viewport().set_input_as_handled()
+
+func _on_item_search_text_changed(query: String) -> void:
+	_item_search_query = query
 	_refresh_grids()
 
 func _process(_delta: float) -> void:
@@ -139,6 +154,7 @@ func _refresh_grids() -> void:
 	if not _stash_is_editable:
 		_update_move_buttons()
 		return
+	var search_terms: PackedStringArray = _parse_item_search_terms(_item_search_query)
 
 	var stash_indexes_by_item_id: Dictionary = {}
 	for stash_index in _stash_items.size():
@@ -150,7 +166,7 @@ func _refresh_grids() -> void:
 			stash_indexes_by_item_id[item_id] = stash_indexes
 
 	for item_id in _item_ids:
-		if not _is_item_in_active_category(item_id):
+		if not _is_item_in_active_category(item_id) or not _matches_item_description_search(item_id, search_terms):
 			continue
 		for stash_index in stash_indexes_by_item_id.get(item_id, []):
 			var item_entry: Control = _create_item_grid_entry(item_id, stash_index)
@@ -158,7 +174,7 @@ func _refresh_grids() -> void:
 			_initialize_grid_item_entry(item_entry)
 
 	for item_id in _item_ids:
-		if stash_indexes_by_item_id.has(item_id) or not _is_item_in_active_category(item_id):
+		if stash_indexes_by_item_id.has(item_id) or not _is_item_in_active_category(item_id) or not _matches_item_description_search(item_id, search_terms):
 			continue
 		var item_entry: Control = _create_item_grid_entry(item_id)
 		available_grid.add_child(item_entry)
@@ -307,6 +323,23 @@ func _item_category_label(slot_type_name: String) -> String:
 func _on_item_type_tab_pressed(slot_type: int) -> void:
 	_active_slot_type = slot_type
 	_refresh_grids()
+
+func _parse_item_search_terms(query: String) -> PackedStringArray:
+	var search_terms := PackedStringArray()
+	for term in query.split("+"):
+		var trimmed_term: String = term.strip_edges().to_lower()
+		if not trimmed_term.is_empty():
+			search_terms.append(trimmed_term)
+	return search_terms
+
+func _matches_item_description_search(item_id: String, search_terms: PackedStringArray) -> bool:
+	if search_terms.is_empty():
+		return true
+	var description: String = str(_item_descriptions.get(item_id, "")).to_lower()
+	for term in search_terms:
+		if description.contains(term):
+			return true
+	return false
 
 func _is_item_in_active_category(item_id: String) -> bool:
 	var slot_type: int = int(_item_slot_types.get(item_id, _other_slot_type_value()))
