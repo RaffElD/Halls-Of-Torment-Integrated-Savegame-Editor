@@ -19,7 +19,7 @@ please open an issue on GitHub. I may fix/add them, but no promises.
 
 ## Installation
 
-Download `HoT-Integrated-Savegame-Editor.zip` from the Releases page and extract it into your Halls of Torment installation directory. The archive places `dlc_saveeditor.pck` in the game's `dlcs` folder.
+Download `HoT-Integrated-Savegame-Editor.zip` from the [Releases](/releases) page and extract it into your Halls of Torment installation directory. The archive places `dlc_saveeditor.pck` in the game's `dlcs` folder.
 This makes the game's DLC_manager automatically load the editor when you launch the game.
 
 ## Use
@@ -37,13 +37,13 @@ You should back up your save data before editing anyway, just to be sure.**
 
 ### General
 
-![General profile view](dlcs/dlc_saveeditor/Screenshots/1_General.png)
+![General profile view](Screenshots/1_General.png)
 
 Shows profile and version fields, including editable profile values and currencies.
 
 ### Quests
 
-![Quest board unlock details](dlcs/dlc_saveeditor/Screenshots/2_Quests_unlock.png)
+![Quest board unlock details](Screenshots/2_Quests_unlock.png)
 
 Shows quest board unlock requirements and rewards. Left-click to toggle quest unlock state.
 Quest boards will be unlocked automatically based on the unlocked quests. They will not be re-locked
@@ -53,27 +53,27 @@ Right-click to set the quest as tracked. Tracked quests are highlighted in red.
 
 ### Quest search
 
-![Tracked quests and reward search](dlcs/dlc_saveeditor/Screenshots/3_Quests_tracked_and_reward_search.png)
+![Tracked quests and reward search](Screenshots/3_Quests_tracked_and_reward_search.png)
 
 The quests can be searched for rewards. Ctrl-F selects the search box. Results are highlighted in cyan, 
 quest board selection shows a marker if the board has quests that fit the search criteria.
 
 ### Items
 
-![Items view](dlcs/dlc_saveeditor/Screenshots/4_Items.png)
+![Items view](Screenshots/4_Items.png)
 
 Shows items currently in stash and not in stash. Items can be moved between them with the arrow buttons.
 
 ### Artifacts
 
-![Artifacts view](dlcs/dlc_saveeditor/Screenshots/5_Artifacts.png)
+![Artifacts view](Screenshots/5_Artifacts.png)
 
 Shows all available artifacts. Acquired artifacts are shown with the background highlighted.
 Click on the icon to toggle.
 
 ### Blessings, Potions, and Ingredients
 
-![Blessings, potions, and ingredients view](dlcs/dlc_saveeditor/Screenshots/6_Blessings_bottles_ingredients.png)
+![Blessings, potions, and ingredients view](Screenshots/6_Blessings_bottles_ingredients.png)
 
 Left side: Shows blessing ranks and required quests required for unlocking.
 Locked blessings have a button to set the required quest as tracked.
